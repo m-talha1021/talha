@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Beautiful Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+background:linear-gradient(270deg,#ff6ec4,#7873f5,#4ADEDE,#ff9a9e,#fbc2eb,#ff9a44);
+background-size:1000% 1000%;
+animation:gradientMove 6s ease infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%}
+25%{background-position:50% 100%}
+50%{background-position:100% 50%}
+75%{background-position:50% 0%}
+100%{background-position:0% 50%}
+}
+
+/* Glow Orbs */
+
+.orb{
+position:absolute;
+border-radius:50%;
+filter:blur(80px);
+opacity:0.8;
+animation:float 12s infinite ease-in-out;
+}
+
+.orb1{
+width:400px;
+height:400px;
+background:#ff3cac;
+top:-100px;
+left:-100px;
+}
+
+.orb2{
+width:350px;
+height:350px;
+background:#4facfe;
+bottom:-100px;
+right:-100px;
+}
+
+.orb3{
+width:250px;
+height:250px;
+background:#43e97b;
+top:60%;
+left:60%;
+}
+
+.orb4{
+width:200px;
+height:200px;
+background:#f9f871;
+top:20%;
+right:30%;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-80px)}
+100%{transform:translateY(0)}
+}
+
+/* Glass Container */
+
+.container{
+position:relative;
+padding:50px;
+width:650px;
+border-radius:25px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+box-shadow:0 25px 70px rgba(0,0,0,0.3);
+color:white;
+text-align:center;
+}
+
+h1{
+font-size:38px;
+margin-bottom:15px;
+}
+
+p{
+font-size:17px;
+line-height:1.6;
+}
+
+/* Buttons */
+
+button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+background:linear-gradient(45deg,#ff6ec4,#7873f5);
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Hidden Text */
+
+.hidden{
+margin-top:15px;
+font-size:19px;
+opacity:0;
+display:none;
+transition:opacity 0.6s;
+}
+
+/* Message Box */
+
+textarea{
+width:100%;
+margin-top:20px;
+padding:12px;
+border-radius:10px;
+border:none;
+resize:none;
+height:120px;
+font-size:15px;
+}
+
+.submitBtn{
+margin-top:15px;
+width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="orb orb4"></div>
+
+<div class="container">
+
+<h1>Wo akhir kon hn Someone special</h1>
+
+<p>
+Wo alima hn Alhamdulillah✨, very religious hn🌸, thori si shayad gussay wli hn lekin gussa bhi acha lgta h un pr🤭,
+lekin wo Best hn
+</p>
+
+<button onclick="showParagraph()">Click to read more ✨</button>
+
+<p id="paraText" class="hidden">
+Wo sirf ek achi insaan hi nahi balkay bohat pyari personality bhi hn.
+Unki simplicity, deen se muhabbat aur achi aadatain unko aur bhi special banati hn.
+</p>
+
+<button onclick="showName()">Click for full name 🤭</button>
+
+<p id="nameText" class="hidden"><b>Mohtrma Madam Sahiba hn</b></p>
+
+<!-- Message Form -->
+
+<form action="https://formsubmit.co/0562talha@gmail.com" method="POST">
+
+<input type="hidden" name="_captcha" value="false">
+
+<textarea name="message" placeholder="Write your message here..." required></textarea>
+
+<button type="submit" class="submitBtn">Send Message</button>
+
+</form>
+
+</div>
+
+<script>
+
+function showName(){
+const text=document.getElementById("nameText");
+text.style.display="block";
+setTimeout(()=>{text.style.opacity="1";},50);
+}
+
+function showParagraph(){
+const para=document.getElementById("paraText");
+para.style.display="block";
+setTimeout(()=>{para.style.opacity="1";},50);
+}
+
+</script>
+
+</body>
+</html>
